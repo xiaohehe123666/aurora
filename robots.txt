@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Aurora Browser 产品页
+Sitemap: https://aurorab.cc.cd/sitemap.xml
