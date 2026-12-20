@@ -37,8 +37,8 @@
   "inLanguage": "zh-CN",
   "fileSize": "136MB",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
-  "downloadUrl": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BQaHb2vc1oDl9UxVnX1cud2LnEf",
-  "installUrl": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BQaHb2vc1oDl9UxVnX1cud2LnEf",
+  "downloadUrl": "https://pan.baidu.com/s/1qb3hY9Md5UUyT2loZYl0pA?pwd=4afd",
+  "installUrl": "https://pan.baidu.com/s/1qb3hY9Md5UUyT2loZYl0pA?pwd=4afd",
   "screenshot": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JkbBbizgPoSwjyxzLJqc4quLnec",
   "featureList": [
     "标签自由拖动变换位置，带跟手与让位动画",
@@ -913,11 +913,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:13px;color
       <div class="dl-in">
         <div class="eyebrow" style="color:#6ea8ff">Download</div>
         <h2>现在就换上 Aurora。</h2>
-        <p>免费使用，开箱即走。Windows 安装包与 Android 版都已就绪，点击即下。</p>
+        <p>免费使用，开箱即走。Windows 安装包放在百度网盘（提取码 4afd），Android 版点击直接下载。</p>
         <div class="dl-btns">
-          <a class="btn btn-white" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BQaHb2vc1oDl9UxVnX1cud2LnEf" download="Aurora-Browser-Setup-1.37.0.zip" target="_blank" rel="noopener" data-dl="Windows 安装包">
+          <a class="btn btn-white" href="https://pan.baidu.com/s/1qb3hY9Md5UUyT2loZYl0pA?pwd=4afd" target="_blank" rel="noopener" data-dl="Windows 安装包" data-pwd="4afd">
             <svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            下载 Windows 版
+            百度网盘下载 Windows 版
           </a>
           <a class="btn btn-ghost" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OsOQbOqJooAbjkx1JhPcQnhUnLc" download="Aurora-Browser-1.13.0-android.apk" target="_blank" rel="noopener" data-dl="Android 版">
             <svg viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="2.4" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 18.4h3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -928,6 +928,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:13px;color
           <span>桌面版 <b>v1.37.0</b></span>
           <span>安卓版 <b>v1.13.0</b></span>
           <span>系统 <b>Windows 10 / 11 x64 · Android</b></span>
+          <span>Windows 网盘提取码 <b>4afd</b></span>
           <span>大小 <b>约 130 MB / 2.8 MB</b></span>
           <span>界面 <b>简体中文</b></span>
         </div>
@@ -1235,7 +1236,19 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:13px;color
   }
   document.querySelectorAll('[data-dl]').forEach(function (b) {
     b.addEventListener('click', function () {
-      say('开始下载 ' + b.getAttribute('data-dl') + '，请留意浏览器下载栏');
+      var pwd = b.getAttribute('data-pwd');
+      if (pwd) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pwd).catch(function () {});
+          else {
+            var ta = document.createElement('textarea'); ta.value = pwd; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+          }
+        } catch (e) {}
+        say('已复制提取码 ' + pwd + '，正在打开百度网盘');
+      } else {
+        say('开始下载 ' + b.getAttribute('data-dl') + '，请留意浏览器下载栏');
+      }
     });
   });
 })();
